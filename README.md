@@ -73,7 +73,7 @@ Sigue estos pasos para desplegar el proyecto en tu entorno local:
 
 1.  **Clonar el repositorio:**
     ```bash
-    git clone [https://github.com/tu_usuario/el_zarape.git](https://github.com/tu_usuario/el_zarape.git)
+    git clone (https://github.com/axelyf08-web/ElZarape/tree/master)
     ```
 2.  **Configurar la Base de Datos:**
     * Abre MySQL Workbench.
