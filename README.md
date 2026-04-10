@@ -105,7 +105,7 @@ Este proyecto fue desarrollado con fines académicos. Siéntete libre de explora
 ## 👥 Colaboradores.
 
 - Axel Gabriel Oliva Martínez
-- 
+- Andrea Joseline Resendiz Ortiz
 - David Martinez Mariano
 - 
 -
