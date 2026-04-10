@@ -108,4 +108,4 @@ Este proyecto fue desarrollado con fines académicos. Siéntete libre de explora
 - Andrea Joseline Resendiz Ortiz
 - David Martinez Mariano
 - Karen Paulina Juarez Munoz
--
+- Jessica Valeria Rendon Martinez
