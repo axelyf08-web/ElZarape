@@ -1,0 +1,206 @@
+<!-- ── Fragmento: Comandas ────────────────────────────────────────── -->
+
+<h2 class="titulo-zarape mb-1">
+    <i class="fa-solid fa-receipt"></i> Comandas
+</h2>
+<p style="color:var(--color-cafe); font-family:'Comic Sans MS',cursive;">
+    Punto de venta  y seguimiento de cocina
+</p>
+<div class="separador-zarape"></div>
+
+<!-- Tabs de vista -->
+<div class="d-flex gap-2 mt-3 mb-0">
+    <button class="tab-vista activo" onclick="mostrarVista('vistaPedido', this)">
+        <i class="fa-solid fa-cart-shopping"></i> Nuevo Pedido
+    </button>
+    <button class="tab-vista" onclick="mostrarVista('vistaCocina', this)">
+        <i class="fa-solid fa-kitchen-set"></i> Cocina
+    </button>
+    <button class="tab-vista" onclick="mostrarVista('vistaHistorial', this)">
+        <i class="fa-solid fa-clock-rotate-left"></i> Historial
+    </button>
+</div>
+
+<!-- VISTA 1: NUEVO PEDIDO -->
+<div id="vistaPedido" class="vista activa card-zarape mt-0"
+     style="border-radius:0 12px 12px 12px;">
+    <div class="row g-3">
+        <div class="col-12 col-lg-8">
+            <div class="d-flex gap-2 mb-3 flex-wrap">
+                <button class="btn-zarape-primary btn-sm" onclick="filtrarMenu('A')">
+                    <i class="fa-solid fa-utensils"></i> Platillos
+                </button>
+                <button class="btn-zarape-secondary btn-sm" onclick="filtrarMenu('B')">
+                    <i class="fa-solid fa-mug-hot"></i> Bebidas
+                </button>
+                <button class="btn-zarape-cafe btn-sm" onclick="filtrarMenu('C')">
+                    <i class="fa-solid fa-boxes-stacked"></i> Combos
+                </button>
+            </div>
+            <div id="contenedorMenu" class="row g-2">
+                <div class="col-12 text-center py-4" style="color:var(--color-cafe);">
+                    Cargando menu...
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-lg-4">
+            <div class="ticket-lateral">
+                <h5><i class="fa-solid fa-file-invoice-dollar"></i> Comanda</h5>
+                <div id="contenedorTicket">
+                    <p style="color:var(--color-cafe); font-size:0.85rem; text-align:center;">
+                        Agrega productos al pedido
+                    </p>
+                </div>
+                <div class="separador-zarape my-2"></div>
+                <div class="fila-ticket">
+                    <span>Subtotal</span>
+                    <span id="lblSubtotal">$0.00</span>
+                </div>
+                <div class="fila-ticket">
+                    <span>IVA (16%)</span>
+                    <span id="lblIva">$0.00</span>
+                </div>
+                <div class="fila-ticket" style="font-weight:bold; font-size:1rem;">
+                    <span>Total</span>
+                    <span id="lblTotal" style="color:var(--color-rojo);">$0.00</span>
+                </div>
+                <div class="mt-3 d-grid gap-2">
+                    <button class="btn-zarape-primary" onclick="abrirModalPago()">
+                        <i class="fa-solid fa-credit-card"></i> Pagar en Linea
+                    </button>
+                    <button class="btn-zarape-cafe" disabled
+                            style="opacity:0.5; cursor:not-allowed; border-radius:25px; padding:8px;">
+                        <i class="fa-solid fa-building-columns"></i> Terminal (No disponible)
+                    </button>
+                    <button class="btn-zarape-secondary" onclick="limpiarComanda()">
+                        <i class="fa-solid fa-trash"></i> Limpiar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- VISTA 2: COCINA -->
+<div id="vistaCocina" class="vista card-zarape mt-0"
+     style="border-radius:0 12px 12px 12px;">
+    <div class="d-flex flex-wrap gap-2 mb-3">
+        <select id="selFiltroEstatus" class="form-control" style="max-width:200px;"
+                onchange="cargarComandas()">
+            <option value="">Todos los estatus</option>
+            <option value="1">En servicio</option>
+            <option value="2">Lista</option>
+            <option value="3">Entregada</option>
+        </select>
+        <input type="date" id="txtFiltroFecha" class="form-control" style="max-width:180px;"
+               onchange="cargarComandas()">
+        <button class="btn-zarape-secondary" onclick="cargarComandas()">
+            <i class="fa-solid fa-arrows-rotate"></i> Actualizar
+        </button>
+    </div>
+    <div id="contenedorComandas" class="row g-3">
+        <div class="col-12 text-center py-4" style="color:var(--color-cafe);">
+            Selecciona la vista Cocina para cargar las comandas.
+        </div>
+    </div>
+</div>
+
+<!-- VISTA 3: HISTORIAL -->
+<div id="vistaHistorial" class="vista card-zarape mt-0"
+     style="border-radius:0 12px 12px 12px;">
+    <div class="d-flex flex-wrap gap-2 mb-3">
+        <input type="date" id="txtHistorialFecha" class="form-control" style="max-width:180px;">
+        <button class="btn-zarape-secondary" onclick="cargarHistorial()">
+            <i class="fa-solid fa-magnifying-glass"></i> Buscar
+        </button>
+        <button class="btn-zarape-cafe" onclick="imprimirHistorial()">
+            <i class="fa-solid fa-print"></i> Imprimir
+        </button>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-zarape table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>Comanda</th>
+                    <th>Ticket</th>
+                    <th>Fecha</th>
+                    <th>Total</th>
+                    <th>Estatus</th>
+                    <th>Detalle</th>
+                </tr>
+            </thead>
+            <tbody id="cuerpoHistorial">
+                <tr>
+                    <td colspan="6" class="text-center py-4" style="color:var(--color-cafe);">
+                        Selecciona una fecha para buscar
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal Pago en Linea -->
+<div class="modal fade" id="modalPago" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header" style="background:var(--color-rojo);">
+                <h5 class="modal-title"
+                    style="color:#fff; font-family:'Arial Black',Arial,sans-serif;">
+                    <i class="fa-solid fa-credit-card"></i> Simulador de Pago
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p style="color:var(--color-cafe); font-size:0.85rem;">
+                    Ingresa los datos de la tarjeta para completar el pago simulado.
+                </p>
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label class="form-label">
+                            <i class="fa-solid fa-credit-card"></i> Numero de Tarjeta *
+                        </label>
+                        <input type="text" id="txtNumTarjeta" class="form-control"
+                               placeholder="1234 5678 9012 3456" maxlength="16">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">
+                            <i class="fa-solid fa-user"></i> Nombre del Titular *
+                        </label>
+                        <input type="text" id="txtTitular" class="form-control"
+                               placeholder="Nombre como aparece en la tarjeta">
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label">
+                            <i class="fa-solid fa-calendar"></i> MM / AA *
+                        </label>
+                        <input type="text" id="txtVencimiento" class="form-control"
+                               placeholder="MM/AA" maxlength="5">
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label">
+                            <i class="fa-solid fa-lock"></i> CVV *
+                        </label>
+                        <input type="text" id="txtCvv" class="form-control"
+                               placeholder="123" maxlength="4">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">
+                            <i class="fa-solid fa-dollar-sign"></i> Total a pagar
+                        </label>
+                        <input type="text" id="txtTotalPagar" class="form-control"
+                               readonly style="font-weight:bold; color:var(--color-rojo);">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-zarape-cafe" data-bs-dismiss="modal">
+                    <i class="fa-solid fa-xmark"></i> Cancelar
+                </button>
+                <button class="btn-zarape-primary" onclick="confirmarPago()">
+                    <i class="fa-solid fa-check"></i> Confirmar Pago
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,126 @@
+<!-- ── Fragmento: Sucursales ──────────────────────────────────────── -->
+
+<h2 class="titulo-zarape mb-1">
+    <i class="fa-solid fa-store"></i> Sucursales
+</h2>
+<p style="color:var(--color-cafe); font-family:'Comic Sans MS',cursive;">
+    Gestiona las sucursales del restaurante
+</p>
+<div class="separador-zarape"></div>
+
+<div class="barra-acciones">
+    <input type="text" id="txtFiltro" class="form-control" style="max-width:320px;"
+           placeholder="Buscar por nombre o ubicacion...">
+    <button class="btn-zarape-secondary" onclick="cargarSucursales()">
+        <i class="fa-solid fa-magnifying-glass"></i> Buscar
+    </button>
+    <button class="btn-zarape-primary" onclick="abrirModalAgregar()">
+        <i class="fa-solid fa-plus"></i> Nueva Sucursal
+    </button>
+    <button class="btn-zarape-cafe" onclick="imprimirTabla()">
+        <i class="fa-solid fa-print"></i> Imprimir
+    </button>
+</div>
+
+<div class="card-zarape p-0">
+    <div class="card-header-zarape">
+        <i class="fa-solid fa-list"></i> Listado de Sucursales
+    </div>
+    <div class="table-responsive p-3">
+        <table class="table table-zarape table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Foto</th>
+                    <th>Nombre</th>
+                    <th>Direccion</th>
+                    <th>URL Web</th>
+                    <th>Horarios</th>
+                    <th>Estatus</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="cuerpoTabla">
+                <tr>
+                    <td colspan="8" class="text-center py-4" style="color:var(--color-cafe);">
+                        Cargando...
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="modalSucursal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header" style="background:var(--color-rojo);">
+                <h5 class="modal-title" id="tituloModal"
+                    style="color:#fff; font-family:'Arial Black',Arial,sans-serif;">
+                    <i class="fa-solid fa-store"></i> Nueva Sucursal
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="hdnIdSucursal">
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <label class="form-label"><i class="fa-solid fa-tag"></i> Nombre *</label>
+                        <input type="text" id="txtNombre" class="form-control" placeholder="Nombre de la sucursal">
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label class="form-label"><i class="fa-solid fa-globe"></i> URL Web</label>
+                        <input type="text" id="txtUrlWeb" class="form-control" placeholder="https://...">
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label class="form-label"><i class="fa-solid fa-road"></i> Calle *</label>
+                        <input type="text" id="txtCalle" class="form-control" placeholder="Nombre de la calle">
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <label class="form-label"><i class="fa-solid fa-hashtag"></i> Numero *</label>
+                        <input type="text" id="txtNumCalle" class="form-control" placeholder="123">
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <label class="form-label"><i class="fa-solid fa-map"></i> Colonia *</label>
+                        <input type="text" id="txtColonia" class="form-control" placeholder="Colonia">
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <label class="form-label"><i class="fa-solid fa-location-crosshairs"></i> Latitud GPS *</label>
+                        <input type="text" id="txtLatitud" class="form-control" placeholder="21.1234">
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <label class="form-label"><i class="fa-solid fa-location-crosshairs"></i> Longitud GPS *</label>
+                        <input type="text" id="txtLongitud" class="form-control" placeholder="-101.5678">
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <label class="form-label"><i class="fa-solid fa-city"></i> ID Ciudad *</label>
+                        <input type="number" id="txtIdCiudad" class="form-control" placeholder="1">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label"><i class="fa-solid fa-clock"></i> Horarios</label>
+                        <input type="text" id="txtHorarios" class="form-control"
+                               placeholder="Lun-Vie 8:00-20:00 | Sab-Dom 9:00-18:00">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label"><i class="fa-solid fa-image"></i> Foto de la Sucursal</label>
+                        <input type="file" id="fileFoto" class="form-control"
+                               accept="image/jpeg,image/png" onchange="previsualizarFoto()">
+                        <small style="color:var(--color-cafe);">Formato JPG/PNG, max 1920x1080</small>
+                        <div class="mt-2">
+                            <img id="imgPreview" class="foto-preview" src="" alt="Vista previa">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-zarape-cafe" data-bs-dismiss="modal">
+                    <i class="fa-solid fa-xmark"></i> Cancelar
+                </button>
+                <button class="btn-zarape-primary" onclick="guardarSucursal()">
+                    <i class="fa-solid fa-floppy-disk"></i> Guardar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

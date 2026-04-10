@@ -1,0 +1,110 @@
+<!-- ── Fragmento: Bebidas ────────────────────────────────────────── -->
+
+<h2 class="titulo-zarape mb-1">
+    <i class="fa-solid fa-mug-hot"></i> Bebidas
+</h2>
+<p style="color:var(--color-cafe); font-family:'Comic Sans MS',cursive;">
+    Gestiona refrescos, aguas, jugos, cafes y mas
+</p>
+<div class="separador-zarape"></div>
+
+<div class="barra-acciones">
+    <input type="text" id="txtFiltro" class="form-control" style="max-width:320px;"
+           placeholder="Buscar por nombre, precio o categoria...">
+    <button class="btn-zarape-secondary" onclick="cargarBebidas()">
+        <i class="fa-solid fa-magnifying-glass"></i> Buscar
+    </button>
+    <button class="btn-zarape-primary" onclick="abrirModalAgregar()">
+        <i class="fa-solid fa-plus"></i> Nueva Bebida
+    </button>
+    <button class="btn-zarape-cafe" onclick="imprimirTabla()">
+        <i class="fa-solid fa-print"></i> Imprimir
+    </button>
+</div>
+
+<div class="card-zarape p-0">
+    <div class="card-header-zarape">
+        <i class="fa-solid fa-list"></i> Listado de Bebidas
+    </div>
+    <div class="table-responsive p-3">
+        <table class="table table-zarape table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Foto</th>
+                    <th>Nombre</th>
+                    <th>Descripcion</th>
+                    <th>Precio</th>
+                    <th>Categoria</th>
+                    <th>Estatus</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="cuerpoTabla">
+                <tr>
+                    <td colspan="8" class="text-center py-4" style="color:var(--color-cafe);">
+                        Cargando...
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="modalBebida" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header" style="background:var(--color-rojo);">
+                <h5 class="modal-title" id="tituloModal"
+                    style="color:#fff; font-family:'Arial Black',Arial,sans-serif;">
+                    <i class="fa-solid fa-mug-hot"></i> Nueva Bebida
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="hdnIdBebida">
+                <input type="hidden" id="hdnIdProducto">
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <label class="form-label"><i class="fa-solid fa-tag"></i> Nombre *</label>
+                        <input type="text" id="txtNombre" class="form-control" placeholder="Nombre de la bebida">
+                    </div>
+                    <div class="col-12 col-md-3">
+                        <label class="form-label"><i class="fa-solid fa-dollar-sign"></i> Precio *</label>
+                        <input type="number" id="txtPrecio" class="form-control"
+                               placeholder="0.00" step="0.01" min="0">
+                    </div>
+                    <div class="col-12 col-md-3">
+                        <label class="form-label"><i class="fa-solid fa-layer-group"></i> Categoria *</label>
+                        <select id="selCategoria" class="form-control">
+                            <option value="">-- Selecciona --</option>
+                        </select>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label"><i class="fa-solid fa-align-left"></i> Descripcion *</label>
+                        <textarea id="txtDescripcion" class="form-control" rows="3"
+                                  placeholder="Descripcion de la bebida"></textarea>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label"><i class="fa-solid fa-image"></i> Foto de la Bebida</label>
+                        <input type="file" id="fileFoto" class="form-control"
+                               accept="image/jpeg,image/png" onchange="previsualizarFoto()">
+                        <small style="color:var(--color-cafe);">Formato JPG/PNG, max 1920x1080</small>
+                        <div class="mt-2">
+                            <img id="imgPreview" class="foto-preview" src="" alt="Vista previa">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-zarape-cafe" data-bs-dismiss="modal">
+                    <i class="fa-solid fa-xmark"></i> Cancelar
+                </button>
+                <button class="btn-zarape-primary" onclick="guardarBebida()">
+                    <i class="fa-solid fa-floppy-disk"></i> Guardar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

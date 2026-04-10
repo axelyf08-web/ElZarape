@@ -1,0 +1,130 @@
+<!-- ── Fragmento: Combos ─────────────────────────────────────────── -->
+
+<h2 class="titulo-zarape mb-1">
+    <i class="fa-solid fa-boxes-stacked"></i> Combos
+</h2>
+<p style="color:var(--color-cafe); font-family:'Comic Sans MS',cursive;">
+    Arma paquetes combinando alimentos y bebidas
+</p>
+<div class="separador-zarape"></div>
+
+<div class="barra-acciones">
+    <input type="text" id="txtFiltro" class="form-control" style="max-width:320px;"
+           placeholder="Buscar por nombre...">
+    <button class="btn-zarape-secondary" onclick="cargarCombos()">
+        <i class="fa-solid fa-magnifying-glass"></i> Buscar
+    </button>
+    <button class="btn-zarape-primary" onclick="abrirModalAgregar()">
+        <i class="fa-solid fa-plus"></i> Nuevo Combo
+    </button>
+    <button class="btn-zarape-cafe" onclick="imprimirTabla()">
+        <i class="fa-solid fa-print"></i> Imprimir
+    </button>
+</div>
+
+<div class="card-zarape p-0">
+    <div class="card-header-zarape">
+        <i class="fa-solid fa-list"></i> Listado de Combos
+    </div>
+    <div class="table-responsive p-3">
+        <table class="table table-zarape table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Total</th>
+                    <th>Productos</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="cuerpoTabla">
+                <tr>
+                    <td colspan="5" class="text-center py-4" style="color:var(--color-cafe);">
+                        Cargando...
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="modalCombo" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header" style="background:var(--color-rojo);">
+                <h5 class="modal-title" id="tituloModal"
+                    style="color:#fff; font-family:'Arial Black',Arial,sans-serif;">
+                    <i class="fa-solid fa-boxes-stacked"></i> Nuevo Combo
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="hdnIdCombo">
+                <div class="row g-3 mb-3">
+                    <div class="col-12 col-md-8">
+                        <label class="form-label">
+                            <i class="fa-solid fa-tag"></i> Nombre del Combo *
+                        </label>
+                        <input type="text" id="txtNombre" class="form-control"
+                               placeholder="Ej: Desayuno Chilaquiles">
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <label class="form-label">
+                            <i class="fa-solid fa-dollar-sign"></i> Total $
+                        </label>
+                        <input type="text" id="txtTotal" class="form-control"
+                               placeholder="0.00" readonly
+                               style="background:#fff; font-weight:bold; color:var(--color-rojo);">
+                    </div>
+                </div>
+                <div class="separador-zarape"></div>
+                <p class="form-label mt-2">
+                    <i class="fa-solid fa-cart-plus"></i> Agregar productos al combo *
+                </p>
+                <div class="d-flex gap-2 mb-3">
+                    <select id="selProducto" class="form-control">
+                        <option value="">-- Selecciona un producto --</option>
+                    </select>
+                    <button class="btn-zarape-secondary" onclick="agregarProductoLista()"
+                            style="white-space:nowrap;">
+                        <i class="fa-solid fa-plus"></i> Agregar
+                    </button>
+                </div>
+                <div class="card-zarape p-0">
+                    <div class="card-header-zarape" style="font-size:0.9rem;">
+                        <i class="fa-solid fa-basket-shopping"></i> Productos en este combo
+                    </div>
+                    <div class="table-responsive p-2">
+                        <table class="table table-zarape table-sm mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Tipo</th>
+                                    <th>Producto</th>
+                                    <th>Precio</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="cuerpoDetalles">
+                                <tr id="filaVacia">
+                                    <td colspan="4" class="text-center py-2"
+                                        style="color:var(--color-cafe); font-size:0.85rem;">
+                                        Sin productos agregados
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-zarape-cafe" data-bs-dismiss="modal">
+                    <i class="fa-solid fa-xmark"></i> Cancelar
+                </button>
+                <button class="btn-zarape-primary" onclick="guardarCombo()">
+                    <i class="fa-solid fa-floppy-disk"></i> Guardar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

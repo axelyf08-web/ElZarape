@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>El Zarape - Iniciar Sesion</title>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+        <link rel="stylesheet" href="css/zarape.css">
+    </head>
+    <body>
+        <div class="login-wrapper">
+            <div class="login-card">
+
+                <div class="login-logo-texto">
+                    <i class="fa-solid fa-pepper-hot"></i> El Zarape
+                </div>
+                <div class="login-subtitulo">Restaurante Mexicano</div>
+                <div class="separador-zarape"></div>
+
+                <div class="mb-3">
+                    <label for="txtNombre" class="form-label">
+                        <i class="fa-solid fa-user"></i> Usuario
+                    </label>
+                    <input type="text"
+                           id="txtNombre"
+                           class="form-control"
+                           placeholder="Nombre de usuario"
+                           autocomplete="off">
+                </div>
+
+                <div class="mb-4">
+                    <label for="txtContrasenia" class="form-label">
+                        <i class="fa-solid fa-lock"></i> Contrasenia
+                    </label>
+                    <input type="password"
+                           id="txtContrasenia"
+                           class="form-control"
+                           placeholder="Contrasenia">
+                </div>
+
+                <button class="btn-zarape-primary" onclick="iniciarSesion()">
+                    <i class="fa-solid fa-right-to-bracket"></i> Iniciar Sesion
+                </button>
+
+                <p class="text-center mt-3" style="font-size:0.8rem; color: var(--color-cafe);">
+                    Sistema de Gestion El Zarape &copy; 2025
+                </p>
+            </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <script src="login.js"></script>
+    </body>
+</html>
