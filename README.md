@@ -107,5 +107,5 @@ Este proyecto fue desarrollado con fines académicos. Siéntete libre de explora
 - Axel Gabriel Oliva Martínez
 - Andrea Joseline Resendiz Ortiz
 - David Martinez Mariano
-- 
+- Karen Paulina Juarez Munoz
 -
