@@ -101,3 +101,11 @@ Una vez que el proyecto esté corriendo, los servicios estarán disponibles bajo
 ## 📜 Licencia
 
 Este proyecto fue desarrollado con fines académicos. Siéntete libre de explorar, bifurcar y mejorar el código.
+
+## 👥 Colaboradores.
+
+- Axel Gabriel Oliva Martínez
+- 
+- David Martinez Mariano
+- 
+-
